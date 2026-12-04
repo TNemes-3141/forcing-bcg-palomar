@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Counterexamples to the Brualdi–Cao–Goldwasser full indecomposability conjecture"
+  description: >-
+    For every k >= 5 and n >= k+2, constructs an n by n fully indecomposable
+    Boolean matrix with nonzero permanent such that every supported permutation
+    contains an increasing subsequence of length k. Its number of zeros is
+    (k-2)n - floor((k-1)^2/4) - k + 4, exactly floor((k-3)/2) fewer than the
+    bound proposed in Conjecture 3.1 of Brualdi, Cao and Goldwasser (2026).
+  authors: ["Andreas Haberl", "Tamás Nemes"]
+  responsible_maintainers: ["Andreas Haberl", "Tamás Nemes"]
+  contacts:
+    - name: "Andreas Haberl"
+      email: "andreas-haberl@gmx.de"
+    - name: "Tamás Nemes"
+      email: "ta.nemes@proton.me"
+  license: "Apache-2.0"
+repository:
+  role: "substantive-development"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05A05", "05B20", "15B34"]
+sources:
+  - title: "An infinite family of counterexamples to Brualdi–Cao–Goldwasser Conjecture 3.1"
+    type: "original-proof"
+    relationship: "other"
+    authors: ["Andreas Haberl", "Tamás Nemes"]
+    location: "Theorem 1 of the accompanying manuscript; README.md and Challenge.lean"
+    note: >-
+      Original result developed with AI assistance, presented together with its
+      formalization. This directory contains the complete substantive proof,
+      copied from the accompanying manuscript's anc/lean project.
+  - title: "Permutation forcing (0,1)-matrices"
+    authors: ["Richard A. Brualdi", "Lei Cao", "John L. Goldwasser"]
+    id: "https://ajc.maths.uq.edu.au/pdf/95/ajc_v95_p201.pdf"
+    type: "article"
+    location: "Australasian Journal of Combinatorics 95(2) (2026), 201–213; Conjecture 3.1, p. 212"
+    relationship: "background"
+    note: "Source of the conjecture and definitions; the submitted theorem disproves Conjecture 3.1."
+related_formalizations: []
+status:
+  scope: >-
+    Theorem 1: the entire infinite counterexample family for k >= 5 and n >= k+2,
+    including nonzero permanent, full indecomposability, permutation forcing,
+    exact zero count, and exact deficit. The canonical staircase intervals are
+    formalized. The accompanying manuscript's reduction, lower bounds, SAT
+    table, near-diagonal theorem, and n=k+1 theorem are not formalized here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (exact model not recorded)", "GPT-6 (Codex)"]
+      framework: "Claude; Codex"
+      tool_setup: >-
+        AI-generated construction, mathematical arguments and Lean development;
+        subsequent AI-assisted source audit, edits, Lean compilation and axiom checks.
+        Lean tactics include omega, simp, ring, norm_num and nlinarith.
+      prompting_notes: "Develop the counterexample; review the manuscript and Lean proofs and prepare a Palomar package."
+  notes: >-
+    Human authors directed the work. No human has yet completed a fully
+    understanding review of the mathematical proofs. AI tools are disclosed as
+    tools, not listed as responsible authors or independent human reviewers.
+fidelity:
+  divergences: >-
+    Boolean entries encode 0/1 matrices. A supported permutation expresses
+    nonzero permanent. Full indecomposability uses the source's forbidden zero
+    rectangle definition. The zero count is written additively to avoid
+    truncated natural-number subtraction. The Challenge has no custom
+    definitions or project-specific imports. Only the counterexample theorem
+    is submitted; no claim of formalizing the full manuscript is made.
+review:
+  status: "AI-assisted audit; no fully understanding human review"
+  reviewers: []
+  notes: >-
+    Codex reviewed the construction and its correspondence to the source
+    conjecture and checked the Lean proofs. Both authors report that no human
+    has yet completed a review with full understanding. This is not peer review
+    and does not establish priority or originality independently.
+alignment:
+  namespace: "BCGSubmission"
+  statements:
+    - source: "Accompanying manuscript, Theorem 1; disproof of BCG Conjecture 3.1"
+      lean: "BCGSubmission.counterexamples"
+      module: "Solution"
+      status: "proved"
+      note: "All quantified parameters and all five matrix properties appear explicitly in Challenge.lean."
+acknowledgements: "Lean 4, Mathlib, Claude (Anthropic), and Codex (OpenAI)."

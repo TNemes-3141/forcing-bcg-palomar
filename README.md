@@ -59,21 +59,3 @@ The last command uses the toolchain's Lean kernel, NanoDa and con-ron and needs
 Linux with `bwrap` (bubblewrap). The Challenge's deliberate `sorry` warning is
 expected; the proved development must compile without errors or warnings.
 See `VALIDATION.md` for the checks actually completed during this audit.
-
-## Preparing the repository snapshot
-
-This is a **standalone repository folder**. Copy its contents, excluding `.lake`,
-into a public GitHub repository, commit and push the final version, then submit
-that repository and its full 40-character commit SHA. The project, Comparator
-and metadata paths can use their conventional defaults.
-
-Do not submit the enclosing research repository unchanged. Its existing tracked
-dependency gitlinks and older Lean files do not meet Palomar's repository-wide
-requirements. This folder contains the entire substantive proof and has no
-local-path dependency on the enclosing repository.
-
-The Apache-2.0 license covers this standalone package; cited works and external
-dependencies retain their own licenses. No submission has been sent.
-Requirements checked against [Palomar's submission guide](https://palomar-registry.org/how-to-submit)
-and [submission standard](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md)
-on 4 December 2026.
